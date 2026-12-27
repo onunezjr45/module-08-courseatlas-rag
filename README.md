@@ -62,7 +62,7 @@ Backend health can be degraded while the model is absent. Frontend depends
 on backend container startup rather than model readiness, so the UI can tell
 the user what's wrong and allow a refresh. The backend checks model readiness
 in /health. Once the model and documents are provisioned, subsequent starts
-are one command: docker compose up -d. On the first run, click Re-index Documents to populate the database after model readiness. Automatic model provisioning is a new addition; verify it on your local machine (the previous deployment used a manual pull).
+are one command: docker compose up -d. On the first run, click Re-index Documents to populate the database after model readiness. The startup script was verified with an existing model volume; automatic downloading into a brand-new volume remains untested.
 
 ## Verify the full user flow
 
@@ -113,10 +113,27 @@ embedding model's token limit rather than silently truncating paragraphs.
 
 ### Final live verification
 
-The earlier six-document stack was tested on Windows (see evidence below).
-The expanded 18-document corpus and automatic model initialization have not
-yet been live-tested on the user's Docker Desktop. After updating the
-repository, run the following from its root:
+The expanded corpus was verified on Windows on December 27, 2026 using the
+actual three-service Docker Compose stack. The following results were recorded
+from the developer's terminal (not simulated):
+
+| Check | Observed result |
+|---|---|
+| Initial image build | 25/25 steps finished in 130.3 seconds |
+| Cached rebuild | 25/25 steps finished in 1.4 seconds; all services running |
+| Container status | Backend, frontend and Ollama all healthy |
+| API health | HTTP 200; ChromaDB up; Ollama connected; llama3.2:1b |
+| Live ingestion | 18 documents, 85 chunks; all-MiniLM-L6-v2 |
+| Grounded response | Pydantic models validate incoming request fields and enforce expected data types. [S1] |
+| Retrieval evidence | 3 chunks; high retrieval confidence; best cosine distance 0.2331; no warnings |
+| Strict-threshold fallback | No sources, zero chunks, low confidence, appropriate refusal |
+| Hosted CI | [Run #3](https://github.com/onunezjr45/module-08-courseatlas-rag/actions/runs/52058639180): both test and Docker jobs passed |
+
+The test used existing persistent model storage; first-time model download into
+an empty volume was not independently tested. Streamlit was verified with the
+prior six-document version; the expanded corpus API flow is verified, and a
+final browser demonstration is recommended. To reproduce the live checks from
+the repository root:
 
 ```powershell
 docker compose up --build -d
