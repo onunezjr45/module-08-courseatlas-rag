@@ -1,0 +1,14 @@
+__pycache__/
+**/__pycache__/
+*.pyc
+.git/
+.env
+.env.*
+venv/
+.venv/
+chroma_data/
+.DS_Store
+.vscode/
+.streamlit/secrets.toml
+*.zip
+.pytest_cache/

@@ -1,0 +1,5 @@
+FastAPI is a Python web framework for building APIs. Pydantic models validate incoming request fields and enforce expected data types. FastAPI can return an HTTP 422 response when a request body fails validation. Interactive API documentation is available at /docs.
+
+JWT authentication protects API endpoints. After a successful login, the API issues a signed token. The frontend sends the token in an Authorization header using the Bearer scheme. Protected endpoints validate the token and enforce permissions before returning data.
+
+CORS allows a server to declare which browser origins may read cross-origin responses. Origins include scheme, host and port. A frontend on localhost:8501 and an API on localhost:8000 have different origins.

@@ -1,0 +1,5 @@
+Streamlit turns Python scripts into interactive web applications. Ordinary widget interactions rerun the script from top to bottom. Session state preserves values across reruns within a session.
+
+A chat application can store messages in st.session_state and render them again on every rerun using st.chat_message(). The st.chat_input() widget collects user input.
+
+Streamlit forms batch multiple input changes until submission. The st.cache_data decorator caches function results so repeated calls with the same inputs can avoid unnecessary computation.

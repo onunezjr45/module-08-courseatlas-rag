@@ -1,0 +1,5 @@
+REST stands for Representational State Transfer. A REST API commonly exposes resources through HTTP endpoints. GET retrieves resources, POST creates resources, PATCH applies partial changes, and DELETE removes resources.
+
+HTTP status codes describe the outcome of requests. A 200 response indicates a successful request, 201 indicates successful creation, 401 indicates missing or invalid authentication, 404 indicates a missing resource, and 422 can indicate validation errors.
+
+Python's requests library sends HTTP requests and reads responses. A timeout prevents an indefinite wait. Checking raise_for_status() helps detect unsuccessful HTTP responses.

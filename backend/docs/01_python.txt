@@ -1,0 +1,5 @@
+Python is a general-purpose programming language. Lists hold ordered collections of values, and dictionaries map keys to values. Functions package reusable logic and can return values to their callers.
+
+Exceptions help a program handle failures. A try block contains code that may fail, and an except block handles an identified exception. Catching specific errors helps avoid hiding unrelated bugs.
+
+A virtual environment isolates Python project dependencies. A requirements.txt file lists packages needed by an application so that another developer can install them.

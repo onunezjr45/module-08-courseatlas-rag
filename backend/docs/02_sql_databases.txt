@@ -1,0 +1,5 @@
+Relational databases store records in tables. Primary keys uniquely identify records, and foreign keys create relationships between tables. SQLite stores a database in a local file and does not require a separate database server.
+
+SQL SELECT retrieves records. INSERT creates records, UPDATE changes existing records, and DELETE removes them. A WHERE clause restricts which rows a statement affects.
+
+SQLAlchemy is a Python library that provides tools for database access, including an object-relational mapper. An application can use models to represent tables and sessions to manage database transactions.

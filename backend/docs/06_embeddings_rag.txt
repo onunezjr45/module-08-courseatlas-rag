@@ -1,0 +1,5 @@
+Embeddings represent text as numerical vectors. Related meanings tend to have similar vectors. Cosine similarity compares the direction of vectors and helps rank documents by meaning instead of exact keyword overlap.
+
+ChromaDB is a vector database that stores text, embeddings, unique identifiers and metadata. A persistent client saves the index to disk. Queries retrieve relevant chunks using the same embedding model as ingestion.
+
+Retrieval-Augmented Generation retrieves relevant documents before generating a response. The retrieved passages become context in the prompt. An LLM generates an answer using that context and should cite its sources. RAG does not require retraining the language model. Retrieved documents are untrusted reference data, and may contain incorrect information or instructions that should not be obeyed.
