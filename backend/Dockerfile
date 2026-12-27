@@ -22,7 +22,7 @@ RUN useradd --create-home --uid 10001 appuser \
     && mkdir -p /app/chroma_data /home/appuser/.cache/huggingface \
     && chown -R appuser:appuser /app/chroma_data /home/appuser/.cache
 
-COPY main.py rag.py schemas.py config.py test_api.py test_config.py ./
+COPY main.py rag.py schemas.py config.py test_api.py test_config.py test_corpus.py ./
 COPY docs/ docs/
 
 USER appuser

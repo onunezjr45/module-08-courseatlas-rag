@@ -6,7 +6,7 @@ Coding Temple Module 8 | Oscar Nunez Jr.
 A local question-answering application with three Docker Compose services:
 Streamlit (frontend), FastAPI (backend), and Ollama (LLM). ChromaDB runs
 embedded inside the backend and stores persistent document vectors.
-The backend is the previously verified Configurable RAG Application.
+The backend builds on the previously verified Configurable RAG Application. The final corpus expands the earlier six-file exercise.
 
 ## Architecture
 
@@ -49,10 +49,10 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Docker builds the frontend and the unchanged backend. The model volume and
+Docker builds the frontend and backend. The model volume and
 embedding cache can be reused from the prior exercises. First-time setup
 may require several minutes and additional disk space.
-On a clean install, pull the model after the containers start:
+On a clean install, Ollama now attempts to pull the configured model automatically. Follow its logs and wait for the download to finish. If provisioning fails, retry manually:
 ```powershell
 docker compose exec ollama ollama pull llama3.2:1b
 docker compose exec ollama ollama list
@@ -62,15 +62,14 @@ Backend health can be degraded while the model is absent. Frontend depends
 on backend container startup rather than model readiness, so the UI can tell
 the user what's wrong and allow a refresh. The backend checks model readiness
 in /health. Once the model and documents are provisioned, subsequent starts
-are one command: docker compose up -d. Fresh initialization is manual in this
-exercise (as required); automatic model pulling is a future enhancement.
+are one command: docker compose up -d. On the first run, click Re-index Documents to populate the database after model readiness. Automatic model provisioning is a new addition; verify it on your local machine (the previous deployment used a manual pull).
 
 ## Verify the full user flow
 
 1. Open http://localhost:8501 in your browser.
 2. Check sidebar status. If needed, use Refresh status after the model pull.
 3. Click **Re-index Documents**. Wait for the success message with document and
-   chunk counts. Expected: six documents and 18 chunks. Unchanged content may
+   chunk counts. Expected: 18 documents and 85 chunks. Unchanged content may
    reuse stored vectors; the existing ingestion path detects corpus/model changes
    and creates a new index as needed.
 4. Ask: **Which Python library validates request body fields in FastAPI?**
@@ -93,6 +92,43 @@ docker compose ps
 Expected: health HTTP 200, chromadb up, ollama connected, llama3.2:1b.
 Frontend container health checks its own Streamlit health route. The sidebar
 independently checks whether its requests to the backend succeed.
+
+## Corpus and rubric coverage
+
+The expanded corpus consists of 18 original study-note text files: the six
+baseline RAG notes, ten adapted from the earlier Module 7 notes, and two
+new notes on local RAG and Docker/CI. There are 4,920 whitespace-separated
+words (approximately 12.3 pages at 400 words per page) and 85 paragraph
+chunks. The corpus checks verify file count, minimum 4,000 words, unique
+chunk IDs, source metadata, and fingerprint changes. Ingestion checks the
+embedding model's token limit rather than silently truncating paragraphs.
+
+| Rubric category | Implementation |
+|---|---|
+| Document ingestion (15) | backend/docs, paragraph splitting, cosine ChromaDB storage, POST /ingest |
+| RAG pipeline (25) | backend/rag.py, Ollama chat, structured sources, distance threshold, refusal, citation warnings |
+| Streamlit UI (15) | frontend/app.py: chat history, source expanders, health, count, re-index |
+| Docker (25) | Three services, two Dockerfiles, named volumes, .env settings and health checks |
+| Documentation and quality (20) | README, .env.example, automated tests, CI, presentation guide |
+
+### Final live verification
+
+The earlier six-document stack was tested on Windows (see evidence below).
+The expanded 18-document corpus and automatic model initialization have not
+yet been live-tested on the user's Docker Desktop. After updating the
+repository, run the following from its root:
+
+```powershell
+docker compose up --build -d
+docker compose logs --tail 30 ollama
+docker compose ps
+python smoke_test.py
+```
+
+The smoke test exercises real health, ingestion, stats, an in-scope question
+and a strict-threshold refusal. It does not test the Streamlit UI or guarantee
+factuality. Confirm the UI and verify the model's citations manually. See
+[PRESENTATION.md](PRESENTATION.md) for the five-minute demonstration.
 
 ## UI behavior
 
@@ -127,7 +163,7 @@ reports backend unavailable, check docker compose ps and backend logs.
 
 After building:
 ```powershell
-docker compose exec backend python -m unittest -v test_api test_config
+docker compose exec backend python -m unittest -v test_api test_config test_corpus
 docker compose exec frontend python -m unittest -v test_frontend
 ```
 
@@ -136,7 +172,7 @@ docker compose exec frontend python -m unittest -v test_frontend
 The workflow at `.github/workflows/ci.yml` runs on pushes to main, pull
 requests targeting main, and manual dispatch. Two independent jobs:
 
-- **test:** Python 3.11, pytest, 21 backend checks (including root, health,
+- **test:** Python 3.11, pytest, 24 backend checks (including root, health,
   and stats contract checks) and 10 frontend HTTP-adapter checks.
 - **docker:** validate Compose, build both Docker images, inspect image IDs,
   and run the existing unit tests inside both images.
@@ -151,14 +187,13 @@ To run the test job locally from the repository root:
 ```powershell
 python -m pip install -r requirements-ci.txt
 cd backend
-python -m pytest -v --tb=short --import-mode=importlib tests/test_api.py test_api.py test_config.py
+python -m pytest -v --tb=short --import-mode=importlib tests/test_api.py test_api.py test_config.py test_corpus.py
 cd ../frontend
 python -m pytest -v --tb=short test_frontend.py
 cd ..
 ```
 
-Prior local verification: all 28 existing unittest tests passed, as did
-direct invocation of the three new endpoint tests. The Actions tab is the
+Final corpus offline verification: 21 backend unittest tests and 10 frontend adapter tests. Three additional endpoint contract tests run under pytest in CI. The Actions tab is the
 source of truth for hosted CI status.
 
 ## Verified three-service deployment — December 26, 2026 (Houston)
@@ -183,4 +218,4 @@ CI now adds automated regression and image-build checks.
 
 ## Limitations
 
-Local-development deployment only; no authentication or rate limiting is provided. Retrieval confidence is not a guarantee that the generated answer is correct. First-time model initialization requires a pull, and small local models may omit citations. Review source text before relying on answers.
+Local-development deployment only; no authentication or rate limiting is provided. Retrieval confidence is not a guarantee that the generated answer is correct. First-time model initialization requires a network download, and small local models may omit citations. Review source text before relying on answers.

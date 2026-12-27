@@ -30,7 +30,7 @@ jobs:
 
       - name: Run backend pytest suite
         working-directory: ./backend
-        run: python -m pytest -v --tb=short --import-mode=importlib tests/test_api.py test_api.py test_config.py
+        run: python -m pytest -v --tb=short --import-mode=importlib tests/test_api.py test_api.py test_config.py test_corpus.py
 
       - name: Run frontend HTTP adapter tests
         working-directory: ./frontend
@@ -60,7 +60,7 @@ jobs:
           docker image inspect rag-frontend:ci --format '{{.Id}}'
 
       - name: Run existing backend regression tests in Docker
-        run: docker run --rm rag-backend:ci python -m unittest -v test_api test_config
+        run: docker run --rm rag-backend:ci python -m unittest -v test_api test_config test_corpus
 
       - name: Run frontend adapter tests in Docker
         run: docker run --rm rag-frontend:ci python -m unittest -v test_frontend

@@ -1,0 +1,10 @@
+Web frontend fundamentals
+HTML describes the content and structure of a web page. Semantic elements such as article, header, main, and nav help identify the role of a section. CSS describes visual presentation, including typography, spacing, colors, and layouts. The CSS box model consists of content, padding, border, and margin. Flexbox can arrange children along a main axis and control their alignment, spacing, and wrapping.
+
+JavaScript adds behavior to the page through events and updates to the Document Object Model. The DOM represents page elements as a tree that the script can read and modify. An event listener can respond to a button click, keyboard action, or input change. A flashcard application stores a current index, renders the associated question, and updates the index when a user moves to another card.
+
+A search interface can keep fetched records in a JavaScript array. The input event fires as the user types, and the app can filter the array according to a case-insensitive search term. The page then updates the visible result count and cards. This separates the data source from the current view and avoids requesting the entire dataset on every keystroke.
+
+Asynchronous programming allows a page to remain responsive while waiting for a server. JavaScript's fetch call requires awaiting the response and then awaiting parsing of its JSON body. A robust interface shows a loading state while a request is underway, checks the status code, displays a useful error on failure, and removes the loading state when the request completes.
+
+Accessible interfaces give controls descriptive labels, maintain a predictable keyboard order, and use sufficient contrast. A color alone should not be the only signal that an operation failed or succeeded. For a search results page, the source name, matched passage, and score should be easy to find. Controls such as source filters and result limits should be placed together so users understand how they affect retrieval. A clear empty state is preferable to a blank page that leaves users wondering whether anything happened.

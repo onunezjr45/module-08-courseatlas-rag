@@ -1,0 +1,10 @@
+HTTP and REST APIs
+A web application often uses a client and a server. The client sends an HTTP request, and the server processes the request and returns a response. The request includes a method, a path, optional headers, and possibly a body. The response includes a status code, headers, and usually a body. JSON is commonly used to transfer structured information between applications.
+
+HTTP methods communicate the intended operation. GET retrieves information, POST submits data to create or process a resource, PATCH requests a partial change, and DELETE requests removal. A predictable API organizes endpoints around resources such as tasks or users. A path parameter can identify one record, while query parameters support filtering, sorting, and pagination.
+
+Status codes convey the outcome of a request. Codes in the 200 range generally represent successful HTTP responses. A 404 indicates that a requested resource was not found. A 401 indicates authentication is required or has failed. A 422 response from FastAPI can describe validation problems with submitted data. A client should not treat every received response as a successful operation.
+
+A network error is different from an HTTP error. The server may be unreachable, the connection may time out, or a request may fail before an HTTP response arrives. In Python, the requests library supports a timeout and status checking. In JavaScript, fetch returns a promise. The response.ok check is necessary because fetch can resolve even when the server returns an HTTP error status.
+
+The same-origin policy restricts some cross-origin browser interactions. An origin combines scheme, hostname, and port. Cross-Origin Resource Sharing allows a server to declare which browser origins may read its responses. CORS is not authentication and should not be relied on to protect a private API. The backend still needs to verify permissions independently. Separating HTTP request handling into a small API client module helps keep the interface organized and makes network behavior easier to test.
